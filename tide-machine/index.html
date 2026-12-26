@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tide machine</title>
+<meta name="claude:search" content="A working brass tide-predicting machine after Lord Kelvin. Twelve cranked pulleys share one cord whose end moves a pen that draws the tide for Boston, San Francisco, Seattle, Anchorage, Honolulu or Pensacola. Turn the crank, unhook wheels, jump to a date and read the next high and low waters. White paper and brass on deep sea teal. Also a harmonic analysis or Fourier explainer and tide simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--sea:#0a5a61;--deep:#063c42;--brass:#e2b355;--ink:#062c31;--pen:#e8402a;--line:#b9d3d3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:#fff;font:16px/1.55 Figtree,Avenir,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(34px,4.6vw,52px)/1.05 Gloock,Didot,Georgia,serif;margin:0;text-wrap:balance}h2{font-size:clamp(28px,3.4vw,42px)}
+p{margin:0;max-width:64ch}a{color:inherit}
+.band{padding:clamp(22px,3vw,52px) max(16px,calc((100vw - 1240px)/2),4vw)}
+header{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end;justify-content:space-between;margin-bottom:18px}header p{flex:1 1 300px;max-width:54ch}
+#works{background:var(--deep);touch-action:pan-y}#works svg{display:block;width:100%}
+#works .gear{cursor:pointer}#works .gear:focus{outline:none}#works .gear:focus-visible .rim{stroke:#fff;stroke-width:4}
+#bar{background:#fff;color:var(--ink);display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr);gap:18px 32px;padding:18px;align-items:center}
+#crank{width:116px;height:116px;border-radius:50%;cursor:grab;touch-action:none}#crank:active{cursor:grabbing}#crank svg{display:block}
+.fields{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}
+label{display:grid;gap:4px;font-size:15px;font-weight:500}
+select,input,button{font:inherit;font-size:16px;min-height:44px;border:1.5px solid #4f7f83;border-radius:4px;background:#fff;color:var(--ink);padding:0 12px;max-width:100%}
+button{font-weight:700;cursor:pointer}button:hover{background:#dcecec}
+#run{background:#cf3320;border-color:#cf3320;color:#fff;min-width:104px}#run:hover{background:#a92615}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}#bar :focus-visible,#wheels :focus-visible{outline-color:#cf3320}
+#read b{display:block;font:400 34px/1.1 Gloock,Didot,serif;font-variant-numeric:tabular-nums}
+#read ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;font-variant-numeric:tabular-nums;font-size:15px}
+#read li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:3px 0}
+.note{font-size:14px;margin-top:12px;max-width:none}
+#wheels{background:#fff;color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:20px}.top p{margin-top:10px}
+.sets{display:flex;flex-wrap:wrap;gap:8px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+#list label{display:grid;grid-template-columns:24px 58px minmax(0,1fr) 66px;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-weight:400;cursor:pointer}
+#list input{width:22px;min-height:22px;height:22px;accent-color:#cf3320;margin:0;padding:0}#list strong{font-size:17px}#list em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+#list i{grid-column:3/5;height:8px;background:var(--brass);min-width:2px}#list label:not(:has(:checked)) i{background:#cfdcdc}
+#coast{background:var(--deep)}
+#ports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;align-items:end}
+#ports button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border-top:2px solid #4f9298;padding-top:8px}
+#ports button[aria-pressed=true]{border-color:var(--brass);border-width:5px;padding-top:5px}#ports button:focus-visible{outline:3px solid var(--brass)}
+#ports span{display:flex;justify-content:space-between;gap:10px}#ports b{font:400 21px Gloock,Didot,serif}#ports svg{display:block;width:100%;height:150px}
+#story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,6vw,90px)}#story p{margin-top:12px}
+@media(max-width:860px){#bar{grid-template-columns:auto minmax(0,1fr)}#read{grid-column:1/-1}}
+@media(max-width:620px){#list,#story{grid-template-columns:minmax(0,1fr)}#ports{grid-template-columns:repeat(2,minmax(0,1fr))}#ports svg{height:110px}#bar{gap:14px;padding:14px;align-items:start}#read ul{grid-template-columns:minmax(0,1fr)}.fields label{flex:1 1 100%}.fields button{flex:1}#crank{width:92px;height:92px}}
+</style></head><body><main>
+<section class="band">
+<header><h1>Tide machine</h1><p>Every wheel turns at the pace of one pull from the Moon or Sun. One cord runs over them all, adds up their movements, and hands the total to a pen.</p></header>
+<div id="works"></div>
+<div id="bar">
+<div id="crank" role="slider" tabindex="0" aria-label="Crank: one turn is one day" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><svg viewBox="-60 -60 120 120"><g id="arm"><circle r="55" fill="none" stroke="#a87a22" stroke-width="7"/><circle r="55" fill="none" stroke="#e2b355" stroke-width="4"/><path d="M0 0V-52M0 0L45 26M0 0L-45 26" stroke="#c79536" stroke-width="7"/><circle r="11" fill="#a87a22"/><circle r="6" fill="#f4d58f"/><circle cx="32" cy="-32" r="15" fill="#062c31"/><circle cx="29" cy="-35" r="9" fill="#cf3320"/></g></svg></div>
+<div class="fields"><button id="run" type="button">Run</button>
+<label for="speed">Speed<select id="speed"><option value="1">1 hour a second</option><option value="4">4 hours a second</option><option value="24">1 day a second</option><option value="168">1 week a second</option></select></label>
+<label for="port">Harbour<select id="port"></select></label>
+<label for="day">Set the date<input id="day" type="date" min="1900-01-01" max="2099-12-31"></label>
+<button id="now" type="button">Now</button></div>
+<div id="read"><span id="clock"></span><b id="level"></b><ul id="next" aria-label="Next high and low waters"></ul></div>
+</div>
+<p class="note" id="honest"></p>
+</section>
+<section class="band" id="wheels">
+<div class="top"><div><h2>Unhook a wheel</h2><p>Untick one, or click it on the machine, and the pen carries on without it. A pale line shows where the full tide would have gone.</p></div>
+<div class="sets"><button type="button" data-set="all">All</button><button type="button" data-set="moon">Moon only</button><button type="button" data-set="sun">Sun only</button><button type="button" data-set="one">Biggest wheel only</button></div></div>
+<div id="list"></div></section>
+<section class="band" id="coast"><div class="top"><div><h2>One Moon, six harbours</h2><p>The next two weeks at each place, all to the same scale. The pull is the same everywhere; the shape of the sea floor and coast decides what it does. Choose one to load its wheels.</p></div></div><div id="ports"></div></section>
+<section class="band" id="story"><div><h2>Brass that went to war</h2><p>William Thomson, later Lord Kelvin, had the first of these built in 1872 and 1873, with ten wheels. Bigger ones followed. In 1944 Arthur Doodson ran two of them near Liverpool to find the tides for the Normandy landings. The harbour was a secret, so his papers called it Position Z.</p></div>
+<div><h2>What this one really does</h2><p>The pen isn't fed the answer. The page draws a cord of fixed length over the pulleys and puts the pen wherever the cord runs out. Lift a pulley by an inch and the pen climbs two. Wheel sizes and starting angles are NOAA's published constants, corrected for the 18.6-year swing of the Moon's orbit.</p></div></section>
+</main>
+<script src="sea.js"></script><script src="ports.js"></script><script src="machine.js"></script>
+</body></html>
